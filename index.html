@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, inicial-scale=1.0" />
+    <title>BB Prep Pro • Plataforma de Estudos & Simulados CESGRANRIO</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f10;
+            --bb-blue: #003882;
+            --bb-blue-dark: #002659;
+            --bb-blue-soft: #e8f0fe;
+            --bb-yellow: #ffcc00;
+            --ok: #059669;
+            --ok-bg: #ecfdf5;
+            --warn: #d97706;
+            --warn-bg: #fffbed;
+            --err: #dc2626;
+            --err-bg: #fef2f2;
+            --radius: 12px;
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            
+        }
+        body.dark {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-2: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+            --bb-blue-soft: #1e3a8a;
+            --ok-bg: #064e3b;
+            --warn-bg: #78350f;
+            --err-bg: #7f1d1d;
+            
+        }
+        * {box-sizing: border-box;}
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1,5;       
+        }
+        .topbar {
+            background: linear-gradient(135deg, var(--bb-blue-dark),var(--bb-blue));
+            color: #fff;
+            border-bottom: 4px solid var(--bb-yellow);
+            padding: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .logo-bb {
+            background: var(--bb-yellow);
+            color: var(--bb-blue);
+            font-weight: 900;
+            font-size: 1.15rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            letter-spacing: -0.03em;
+        }
+        .brand h1 { margin: 0; font-size: 1.12rem; }
+        .brand small { opacity: 0.88; font-size: 0.8rem; display: block; }
+        .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .timer-box { 
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 5px 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+            .timer-box button, .btn-top {
+                background: rgba(255,255,255,0.25);
+                border: 1px solid rgba(255,255,255,0.25);
+                color: #fff;
+                padding: 6px 10px;
+                border-radius: 7px;
+                cursor: pointer;
+                font-size: 0.82rem;
+            }
+            .btg-top.highlight {
+                background: var(--bb-yellow);
+                color: var(--bb-blue-dark);
+                border-color: var(--bb-yellow);
+                font-weight: 800;
+            }
+            .nav-tabs {
+               background: var(--surface);
+               border-bottom: 1px solid var(--border);
+               padding: 0 20px;
+               overflow-x: auto;
+            }
+            .nav-tabs-inner {
+                max-width: 1240px;
+                margin: 0 auto;
+                display: flex;
+                gap: 6px;
+            }
+            .tab-btn {
+                background: none;
+                border: none;
+                border-bottom: 3px solid transparent;
+                color: var(--muted);
+                padding: 13px 16px;
+                font-weight: 700;
+                font-weight: 700;
+                font-size: 0.9rem;
+                cursor: pointer;
+                white-space: nowrap;                
+            }
+            .tab-btn.active {
+                color: var(--bb-blue);
+                border-bottom-color: var(--bb-blue);                
+            }
+            body.dark .tab-btn.active {
+                color: var(--bb-yellow);
+                border-bottom-color: var(--bb-yellow);                
+            }
+            .conteiner {
+                max-width: 1240px;
+                margin: 22px auto 60px;
+                padding: 0 18px;
+            }
+            .view { display: none; }
+            .view.active { display: block; }
+            .grid-4 {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 14px;
+                margin-bottom: 20px;                
+            }
+            .kpi-card, .card {
+                background: var(--surface);
+                border: 1px solid var(--radius);
+                box-shadow: var(--shadow);
+                padding: 18px;
+            }
+            .card {margin-bottom: 18px; }
+            .kpi-label {
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--muted);
+                font-weight: 700;                
+            }
+            body.dark .kpi-val { color: var(--bb-yellow); }
+            .kpi-sub { font-sinze: 0.82rem; color: var(--muted); }
+            .progress-track {
+                width: 100%;
+                height: 10px;
+                background:  var(--border);
+                border-radius: 999px;
+                overflow: hidden;
+                margin-top: 8px;
+            }
+            .progress-fill {
+                height: 100%;
+                background: linear-gradient(90deg, var(--bb-blue),#2563ed);
+                border-radius: 999px;
+                transition: width 0.3s ease;
+            }
+            .progress-fill.ok { background: var(--ok); }
+            .progress-fill.warn {background: var(--warn); }
+            .badge {
+                display: inline-block;
+                padding: 3px 9px;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 700;                
+            }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-pending { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .badge-blue { background: var(--bb-blue-soft); color: var(--bb-blue); }
+    body.dark .badge-blue { color: #93c5fd; }
+    .split-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .split-layout { grid-template-columns: 1fr; }
+    }
+    .tree-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tree-header {
+      padding: 12px 14px;
+      background: var(--surface-2);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .tree-items { display: none; border-top: 1px solid var(--border); }
+    .tree-group.open .tree-items { display: block; }
+    .tree-item {
+      padding: 10px 14px 10px 22px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tree-item:last-child { border-bottom: none; }
+    .tree-item:hover, .tree-item.active {
+      background: var(--bb-blue-soft);
+      font-weight: 600;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .sub-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .sub-btn.active {
+      background: var(--bb-blue);
+      color: #fff;
+      border-color: var(--bb-blue);
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .btn-primary { background: var(--bb-blue); color: #fff; border-color: var(--bb-blue); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--bb-blue); }
+    .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 700; }
+    .flashcard {
+      border: 2px solid var(--bb-blue);
+      border-radius: 14px;
+      padding: 28px 22px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      margin: 14px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface-2); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    input[type="number"], input[type="text"], select, textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-bb">BB</div>
+        <div>
+          <h1>BB Prep Pro • Plataforma Integrada CESGRANRIO</h1>
+          <small>Edital Verticalizado (56 Assuntos) • Raiz de Resumos • Flashcards • Questões • Cronograma</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="timer-box" title="Cronômetro de sessão de estudo">
+          <span>⏱ <span id="timer-display">25:00</span></span>
+          <button type="button" id="timer-toggle">Iniciar</button>
+          <button type="button" id="timer-reset">Reset</button>
+        </div>
+        <button type="button" class="btn-top highlight" onclick="switchTab('schedule')">📅 Cronograma Semanal</button>
+        <button type="button" class="btn-top" onclick="switchTab('missing')">🎯 O que falta estudar</button>
+        <button type="button" class="btn-top" id="theme-btn">🌓 Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Navegação principal">
+    <div class="nav-tabs-inner">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard & Evolução</button>
+      <button class="tab-btn" data-tab="tree" onclick="switchTab('tree')">🌳 Raiz de Assuntos (Resumo + Cards + Questões)</button>
+      <button class="tab-btn" data-tab="missing" onclick="switchTab('missing')">🎯 Evolução & O que Falta</button>
+      <button class="tab-btn" data-tab="schedule" onclick="switchTab('schedule')">📅 Cronograma (Ônibus + Noite)</button>
+      <button class="tab-btn" data-tab="errors" onclick="switchTab('errors')">🔁 Caderno de Erros</button>
+      <button class="tab-btn" data-tab="simulados" onclick="switchTab('simulados')">📝 Simulados & Redação</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="grid-4" id="kpi-container"></div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.1rem;">Evolução por Disciplina (Peso Edital BB & Conteúdo Programático)</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="exportBackup()">💾 Exportar Backup</button>
+            <button class="btn" onclick="resetAllData()">↺ Restaurar Dados da Planilha</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th>Peso Prova</th>
+                <th>Assuntos Concluídos</th>
+                <th>Progresso Edital</th>
+                <th>Tempo Estudado</th>
+                <th>Questões / Acerto</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="discipline-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: RAIZ DE ASSUNTOS -->
+    <section id="view-tree" class="view">
+      <div class="split-layout">
+        <aside>
+          <div class="card" style="padding:14px;">
+            <input type="text" id="tree-search" placeholder="Filtrar assunto na árvore..." style="width:100%; margin-bottom:12px;" oninput="renderTree()" />
+            <div id="tree-container"></div>
+          </div>
+        </aside>
+        <div class="card" id="topic-workspace"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EVOLUÇÃO E O QUE FALTA ESTUDAR -->
+    <section id="view-missing" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Mapa do Edital: O que já foi vencido vs. O que falta estudar</h2>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:0.88rem;">Clique em qualquer assunto pendente para abrir direto na Raiz de Resumos, Flashcards e Questões.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="missing-filter-status" onchange="renderMissingView()">
+              <option value="PENDING">Mostrar: O que falta estudar (Pendentes)</option>
+              <option value="DONE">Mostrar: Assuntos Concluídos</option>
+              <option value="ALL">Mostrar: Todos os 56 Assuntos</option>
+            </select>
+            <select id="missing-filter-disc" onchange="renderMissingView()">
+              <option value="ALL">Todas as Disciplinas</option>
+            </select>
+          </div>
+        </div>
+        <div id="missing-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CRONOGRAMA SEMANAL -->
+    <section id="view-schedule" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Cronograma Semanal Otimizado — Agente Comercial BB</h2>
+            <p style="margin:4px 0 0; color:var(--muted); font-size:0.88rem;">Blocos de Ônibus (30 min Áudio-Lei/Podcast) + Blocos Noturnos (20h30–22h30) + Revisões de Fim de Semana.</p>
+          </div>
+          <span class="badge badge-blue" id="schedule-summary-badge">0/21 blocos concluídos</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Turno / Horário</th>
+                <th>Disciplina</th>
+                <th>Foco do Assunto</th>
+                <th>Protocolo</th>
+                <th>Planej.</th>
+                <th>Real (min)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: CADERNO DE ERROS -->
+    <section id="view-errors" class="view">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1.15rem;">Caderno de Erros Inteligente</h2>
+        <p style="margin:0 0 16px; color:var(--muted); font-size:0.88rem;">Todas as questões que você errar nos tópicos ficam armazenadas aqui para revisão ativa até dominar o padrão CESGRANRIO.</p>
+        <div id="errors-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SIMULADOS E REDAÇÃO -->
+    <section id="view-simulados" class="view">
+      <div class="card">
+        <h2 style="margin:0 0 6px; font-size:1.15rem;">Controle de Simulados & Redação (Critérios de Corte Edital BB)</h2>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">Regra eliminatória: mínimo 50% nos Básicos (16,25 pts), 50% nos Específicos (33,75 pts), 50% no Total (50 pts) e ≥ 70,0 pts na Redação.</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Simulado</th>
+                <th>Tipo</th>
+                <th>Básicos (máx 32,5)</th>
+                <th>Específicos (máx 67,5)</th>
+                <th>Total Objetiva</th>
+                <th>Redação (mín 70)</th>
+                <th>Situação Edital</th>
+              </tr>
+            </thead>
+            <tbody id="simulados-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const DISCIPLINES = [
+      { id: "vendas", name: "Vendas e Negociação", block: "Específico", weight: 22.5 },
+      { id: "info", name: "Conhecimentos de Informática", block: "Específico", weight: 22.5 },
+      { id: "bancarios", name: "Conhecimentos Bancários", block: "Específico", weight: 15.0 },
+      { id: "port", name: "Língua Portuguesa", block: "Básico", weight: 15.0 },
+      { id: "matfin", name: "Matemática Financeira", block: "Específico", weight: 7.5 },
+      { id: "mat", name: "Matemática", block: "Básico", weight: 7.5 },
+      { id: "atual", name: "Atualidades Merc. Financeiro", block: "Básico", weight: 5.0 },
+      { id: "ingles", name: "Língua Inglesa", block: "Básico", weight: 5.0 }
+    ];
+
+    const INITIAL_TOPICS = [
+      // LÍNGUA PORTUGUESA (9)
+      { id: "port-1", disc: "port", title: "1. Compreensão e interpretação de textos", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Foco CESGRANRIO: distinguir compreensão (o que está explícito no texto) de interpretação/inferência (conclusão lógica autorizada pelo texto sem extrapolação). Atenção a paráfrases e ideias centrais de cada parágrafo.",
+        cards: [{ q: "Diferença entre compreensão e interpretação textual?", a: "Compreensão está escrita literalmente no texto; interpretação é dedução lógica baseada nas pistas textuais sem extrapolar." }],
+        questions: [{ id: "q-port-1", stem: "Quando uma questão da CESGRANRIO inicia com 'Infere-se do texto que...', o candidato deve buscar:", opts: ["A) Uma informação literal copiada de um parágrafo.", "B) Uma dedução logicamente sustentada pelas informações do texto.", "C) Uma opinião externa sobre o tema financeiro.", "D) Uma contradição ao argumento principal do autor."], ans: 1, exp: "Inferir significa concluir logicamente a partir de premissas presentes no texto, evitando extrapolação ou redução." }]
+      },
+      { id: "port-2", disc: "port", title: "2. Ortografia oficial", plannedMin: 60, realMin: 82, metaQ: 15, rev7: true, rev30: false,
+        summary: "Novo Acordo Ortográfico: queda do trema; fim do acento diferencial em para/pelo/polo (mantém-se em pôde/pode e pôr/por); hífen usa-se quando o prefixo termina com a mesma vogal que inicia o segundo elemento (micro-ondas, anti-inflamatório) e junta-se quando vogais diferentes (autoescola, infraestrutura).",
+        cards: [{ q: "Quando se usa hífen com prefixos como 'micro', 'anti' e 'auto'?", a: "Quando a segunda palavra começa com H ou com a mesma vogal final do prefixo (ex.: micro-ondas, anti-inflamatório)." }],
+        questions: [{ id: "q-port-2", stem: "Assinale a alternativa em que todas as palavras estão grafadas conforme o Acordo Ortográfico vigente:", opts: ["A) Infra-estrutura, auto-escola, microondas.", "B) Infraestrutura, autoescola, micro-ondas.", "C) Infraestrutura, auto-escola, micro-ondas.", "D) Infra-estrutura, autoescola, microondas."], ans: 1, exp: "Vogais diferentes unem-se sem hífen (infraestrutura, autoescola); vogais iguais separam-se por hífen (micro-ondas)." }]
+      },
+      { id: "port-3", disc: "port", title: "3. Classe e emprego de palavras (verbos, pronomes, conjunções)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Conjunções são o coração das provas CESGRANRIO: adversativas (mas, porém, contudo, todavia, entretanto, no entanto), concessivas (embora, conquanto, ainda que, posto que), conclusivas (logo, portanto, por conseguinte, pois posposto ao verbo) e explicativas.",
+        cards: [{ q: "Qual o valor semântico de 'conquanto' e 'posto que'?", a: "Concessivo (equivalem a 'embora', 'ainda que')." }],
+        questions: [{ id: "q-port-3", stem: "No período 'Conquanto os juros tenham oscilado, a carteira de crédito cresceu', o termo 'Conquanto' pode ser substituído sem alteração de sentido por:", opts: ["A) Portanto", "B) Embora", "C) Porquanto", "D) Contudo"], ans: 1, exp: "'Conquanto' é conjunção subordinativa concessiva, sinônima de 'embora' e 'ainda que'." }]
+      },
+      { id: "port-4", disc: "port", title: "4. Emprego do acento indicativo de crase", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Crase = preposição 'a' + artigo/pronome 'a(s)', 'aquele(s)', 'aquela(s)', 'aquilo'. Proibida antes de verbo, palavra masculina, artigo indefinido ('uma') e pronome pessoal/tratamento (exceto senhora, senhorita, dona). Obrigatória nas locuções adverbiais, prepositivas e conjuntivas femininas (à medida que, à vista, às vezes).",
+        cards: [{ q: "Há crase antes de verbo ou palavra masculina?", a: "Não. Antes de verbo e palavra masculina não ocorre artigo definido feminino 'a'." }],
+        questions: [{ id: "q-port-4", stem: "Assinale a opção em que o acento grave indicativo de crase foi empregado corretamente:", opts: ["A) O banco passou à oferecer taxas menores.", "B) As metas foram entregues à diretoria executiva.", "C) O gerente dirigiu-se à Vossa Senhoria.", "D) O pagamento foi feito à prazo."], ans: 1, exp: "Quem entrega, entrega algo A alguém (preposição) + diretoria (artigo 'a') = à diretoria." }]
+      },
+      { id: "port-5", disc: "port", title: "5. Sintaxe da oração e do período (coordenação e subordinação)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Diferenciar sujeito (nunca preposicionado), objeto direto, objeto indireto, complemento nominal (completa substantivo abstrato, adjetivo ou advérbio) e adjunto adnominal (caracteriza substantivo concreto ou indica agente). Orações adjetivas explicativas levam vírgula; restritivas não.",
+        cards: [{ q: "Como diferenciar complemento nominal de adjunto adnominal em substantivo abstrato?", a: "Se o termo preposicionado sofre a ação (paciente), é Complemento Nominal; se pratica a ação (agente), é Adjunto Adnominal." }],
+        questions: [{ id: "q-port-5", stem: "Na oração 'A aprovação do relatório pelo conselho trouxe segurança', o termo 'do relatório' exerce função de:", opts: ["A) Adjunto adnominal", "B) Complemento nominal", "C) Objeto indireto", "D) Predicativo do sujeito"], ans: 1, exp: "'Relatório' é paciente da ação de aprovar (o relatório foi aprovado), ligando-se ao substantivo abstrato 'aprovação' como complemento nominal." }]
+      },
+      { id: "port-6", disc: "port", title: "6. Emprego dos sinais de pontuação", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Regra de ouro: nunca separar por vírgula única o sujeito do verbo nem o verbo de seu complemento. Adjunto adverbial deslocado de longa extensão exige vírgula; de curta extensão, é facultativa. Aposto explicativo e oração adjetiva explicativa vêm entre vírgulas.",
+        cards: [{ q: "Pode-se separar sujeito e verbo por uma única vírgula?", a: "Nunca. Essa é a pegadinha mais recorrente de pontuação em concursos." }],
+        questions: [{ id: "q-port-6", stem: "Assinale a alternativa pontuada em conformidade com a norma-padrão:", opts: ["A) Os novos escriturários do Banco do Brasil, iniciarão o treinamento amanhã.", "B) No próximo semestre, as agências digitais ampliarão o horário de suporte.", "C) O diretor apresentou, aos acionistas os resultados anuais.", "D) Todos os analistas, que entregaram o parecer, foram elogiados."], ans: 1, exp: "Na alternativa B, o adjunto adverbial de tempo deslocado no início da frase ('No próximo semestre') está corretamente isolado por vírgula." }]
+      },
+      { id: "port-7", disc: "port", title: "7. Concordância verbal e nominal", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Verbos impessoais ficam na 3ª pessoa do singular: HAVER (sentido de existir/ocorrer) e FAZER (tempo decorrido/clima). Na voz passiva sintética (VTD + SE), o verbo concorda com o sujeito paciente ('Alugam-se salas'). Com sujeito ligado por 'ou' de exclusão, verbo no singular.",
+        cards: [{ q: "Como fica o verbo na construção 'Vender-se + casas'?", a: "'Vendem-se casas' (casas são vendidas — sujeito paciente no plural)." }],
+        questions: [{ id: "q-port-7", stem: "A concordância verbal respeita a norma-padrão em:", opts: ["A) Haviam diversas propostas na mesa de negociação.", "B) Fazem cinco meses que a agência foi reformada.", "C) Analisaram-se todos os contratos de crédito rural.", "D) Existe poucos recursos disponíveis para o projeto."], ans: 2, exp: "'Todos os contratos' é sujeito paciente da voz passiva sintética ('foram analisados'), levando o verbo ao plural." }]
+      },
+      { id: "port-8", disc: "port", title: "8. Regência verbal e nominal", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Verbos clássicos CESGRANRIO: assistir (ver/presenciar = VTI com preposição 'a'; ajudar = VTD); visar (almejar = VTI com 'a'; dar visto = VTD); implicar (acarretar = VTD, sem 'em'); preferir (preferir X a Y, sem 'do que'); obedecer/desobedecer (VTI com 'a').",
+        cards: [{ q: "Qual a regência correta de 'implicar' no sentido de acarretar?", a: "Verbo transitivo direto (sem preposição 'em'): 'A medida implica custos'." }],
+        questions: [{ id: "q-port-8", stem: "Assinale a frase em que a regência verbal está de acordo com a norma culta:", opts: ["A) A mudança de taxa implica em novos cálculos.", "B) Os clientes preferem atendimento digital do que presencial.", "C) Todos os funcionários obedecem às normas de segurança.", "D) O candidato assistiu o filme institucional ontem."], ans: 2, exp: "'Obedecer' é transitivo indireto e exige preposição 'a' ('obedecem às normas')." }]
+      },
+      { id: "port-9", disc: "port", title: "9. Colocação dos pronomes oblíquos átonos (próclise, mesóclise, ênclise)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Não se inicia período com pronome oblíquo átono. Palavras atrativas puxam próclise: palavras negativas (não, nunca, jamais), advérbios sem vírgula, pronomes relativos (que, onde, cujo), indefinidos (todos, alguém) e conjunções subordinativas. Futuro do presente/pretérito sem atrativo pede mesóclise.",
+        cards: [{ q: "Qual o efeito de uma vírgula logo após um advérbio no início da frase sobre a colocação pronominal?", a: "A vírgula anula a atração do advérbio, tornando obrigatória a ênclise (ex.: 'Hoje, entregam-se os resultados')." }],
+        questions: [{ id: "q-port-9", stem: "Indique a alternativa correta quanto à colocação pronominal:", opts: ["A) Me informaram sobre o novo edital ontem.", "B) Nunca recusou-se a atender o cliente.", "C) Os documentos que enviaram-me estão completos.", "D) Não se alteraram as regras do concurso."], ans: 3, exp: "A palavra negativa 'Não' funciona como fator obrigatório de próclise ('Não se alteraram')." }]
+      },
+
+      // LÍNGUA INGLESA (1)
+      { id: "ing-1", disc: "ingles", title: "1. Vocabulário fundamental e gramática básica para leitura (textos financeiros)", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Foco em leitura instrumental de artigos do The Economist, Financial Times e relatórios bancários: false cognates (actually = na verdade; currently = atualmente; policy = política/diretriz; assets = ativos; liabilities = passivos; loan = empréstimo; interest rate = taxa de juros; default = inadimplência) e linking words (however, although, therefore, whereas).",
+        cards: [{ q: "O que significam 'assets', 'liabilities' e 'default' em textos bancários?", a: "Assets = ativos; Liabilities = passivos; Default = inadimplência / calote." }],
+        questions: [{ id: "q-ing-1", stem: "In banking texts, the expression 'non-performing loans' refers to:", opts: ["A) Empréstimos sem juros.", "B) Empréstimos inadimplentes / em atraso.", "C) Aplicações de alta rentabilidade.", "D) Cartões pré-pagos internacionais."], ans: 1, exp: "'Non-performing loans' (NPL) designa operações de crédito em atraso ou inadimplentes." }]
+      },
+
+      // MATEMÁTICA (7)
+      { id: "mat-1", disc: "mat", title: "1. Números inteiros, racionais e reais; problemas de contagem", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Princípio Fundamental da Contagem (multiplicativo), Permutação ($P_n = n!$), Arranjo (ordem importa: $A_{n,p} = \\frac{n!}{(n-p)!}$) e Combinação (ordem NÃO importa: $C_{n,p} = \\frac{n!}{p!(n-p)!}$).",
+        cards: [{ q: "Qual a diferença prática entre Arranjo e Combinação?", a: "No Arranjo a ordem dos elementos muda o grupo (ex.: senha, pódio); na Combinação a ordem não importa (ex.: comissão de 3 pessoas)." }],
+        questions: [{ id: "q-mat-1", stem: "De quantas maneiras distintas uma comissão de 3 analistas pode ser escolhida entre 6 funcionários?", opts: ["A) 18", "B) 20", "C) 120", "D) 216"], ans: 1, exp: "Como a ordem na comissão não importa, usa-se Combinação: C(6,3) = (6 × 5 × 4) / (3 × 2 × 1) = 20." }]
+      },
+      { id: "mat-2", disc: "mat", title: "2. Sistema legal de medidas", plannedMin: 60, realMin: 0, metaQ: 10, rev7: false, rev30: false,
+        summary: "Conversões fundamentais: comprimento (1 km = 1.000 m), área (multiplica/divide por 100 a cada casa), volume (1 m³ = 1.000 litros; 1 dm³ = 1 litro; 1 cm³ = 1 mL) e tempo (1 h = 60 min = 3.600 s).",
+        cards: [{ q: "Quantos litros cabem em 1 metro cúbico (1 m³)?", a: "1.000 litros (pois 1 dm³ = 1 L e 1 m³ = 1.000 dm³)." }],
+        questions: [{ id: "q-mat-2", stem: "Um reservatório possui volume interno de 2,5 m³. Sua capacidade em litros é:", opts: ["A) 250 L", "B) 2.500 L", "C) 25.000 L", "D) 25 L"], ans: 1, exp: "Como 1 m³ = 1.000 litros, 2,5 × 1.000 = 2.500 litros." }]
+      },
+      { id: "mat-3", disc: "mat", title: "3. Razões e proporções; divisão proporcional; regra de três; porcentagens", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Fator de aumento: $(1 + i)$; fator de desconto: $(1 - i)$. Aumentos sucessivos de 10% e 20% não dão 30%, mas $1,10 \\times 1,20 = 1,32$ (32%). Regra de três composta: identifique se cada grandeza é direta ou inversamente proporcional à incógnita.",
+        cards: [{ q: "Qual o aumento acumulado de dois reajustes sucessivos de 10%?", a: "21% (1,10 × 1,10 = 1,21)." }],
+        questions: [{ id: "q-mat-3", stem: "Um produto sofreu desconto de 20% e, em seguida, aumento de 20% sobre o novo preço. Em relação ao valor inicial, o preço final ficou:", opts: ["A) Igual ao inicial", "B) 4% menor", "C) 4% maior", "D) 2% menor"], ans: 1, exp: "0,80 × 1,20 = 0,96, o que representa redução líquida de 4%." }]
+      },
+      { id: "mat-4", disc: "mat", title: "4. Lógica proposicional e Noções de conjuntos", plannedMin: 60, realMin: 60, metaQ: 15, rev7: false, rev30: false,
+        summary: "Tabela-verdade: Conjunção (E) só é V quando ambas são V; Disjunção (OU) só é F quando ambas são F; Condicional (Se P então Q) só é F na Vera Fischer (V -> F). Equivalências de P -> Q: contrapositiva (~Q -> ~P) e disjunção (~P ou Q). Negação de P -> Q: P e ~Q (manter a primeira E negar a segunda).",
+        cards: [{ q: "Qual a negação lógica de 'Se estudo, então passo' (P → Q)?", a: "'Estudo E não passo' (P ∧ ~Q). Nunca use 'Se... então' para negar uma condicional!" }],
+        questions: [{ id: "q-mat-4", stem: "A negação lógica da proposição 'Se o cliente tem saldo, então a transferência é aprovada' é:", opts: ["A) Se o cliente não tem saldo, então a transferência não é aprovada.", "B) O cliente tem saldo e a transferência não é aprovada.", "C) O cliente não tem saldo ou a transferência é aprovada.", "D) Se a transferência não é aprovada, o cliente não tem saldo."], ans: 1, exp: "A negação de P → Q é P ∧ ~Q ('tem saldo E a transferência não é aprovada')." }]
+      },
+      { id: "mat-5", disc: "mat", title: "5. Relações e funções; Polinomiais; Exponenciais e Logarítmicas", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Função do 1º grau: $f(x) = ax + b$ ($a$ = taxa de variação, $b$ = valor fixo/inicial). Função do 2º grau: $f(x) = ax^2 + bx + c$, vértice $x_v = -b/(2a)$ e $y_v = -\\Delta/(4a)$ dá máximo ($a<0$) ou mínimo ($a>0$). Logaritmo: $\\log_b a = x \\iff b^x = a$.",
+        cards: [{ q: "Como encontrar o ponto de máximo ou mínimo de uma parábola f(x) = ax² + bx + c?", a: "Pelo vértice: Xv = -b / (2a) e Yv = -Δ / (4a)." }],
+        questions: [{ id: "q-mat-5", stem: "O valor de log₂(32) + log₁₀(100) é igual a:", opts: ["A) 5", "B) 7", "C) 8", "D) 10"], ans: 1, exp: "2⁵ = 32 (log₂32 = 5) e 10² = 100 (log₁₀100 = 2). Soma: 5 + 2 = 7." }]
+      },
+      { id: "mat-6", disc: "mat", title: "6. Matrizes, Determinantes e Sistemas lineares", plannedMin: 60, realMin: 0, metaQ: 12, rev7: false, rev30: false,
+        summary: "Multiplicação de matrizes $A_{m\\times n} \\cdot B_{n\\times p}$ exige colunas de A = linhas de B e resulta em matriz $m \\times p$. Determinante 2x2: produto da diagonal principal menos diagonal secundária. Sistema linear $2\\times 2$ resolve-se rapidamente por adição ou substituição.",
+        cards: [{ q: "Condição para multiplicar duas matrizes A(m×n) e B(p×q)?", a: "O número de colunas de A (n) deve ser igual ao número de linhas de B (p)." }],
+        questions: [{ id: "q-mat-6", stem: "Dada a matriz A = [[4, 2], [3, 5]], o determinante de A vale:", opts: ["A) 14", "B) 26", "C) 20", "D) 6"], ans: 0, exp: "det(A) = (4 × 5) - (2 × 3) = 20 - 6 = 14." }]
+      },
+      { id: "mat-7", disc: "mat", title: "7. Sequências, Progressões Aritméticas (PA) e Geométricas (PG)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "PA: termo geral $a_n = a_1 + (n-1)r$; soma $S_n = \\frac{(a_1 + a_n)\\cdot n}{2}$. PG: termo geral $a_n = a_1 \\cdot q^{n-1}$; soma finita $S_n = \\frac{a_1(q^n - 1)}{q - 1}$; soma infinita ($|q|<1$): $S_\\infty = \\frac{a_1}{1 - q}$.",
+        cards: [{ q: "Fórmula da soma dos n primeiros termos de uma PA?", a: "Sn = (a1 + an) · n / 2." }],
+        questions: [{ id: "q-mat-7", stem: "Em uma PA em que o primeiro termo é 5 e a razão é 3, o 10º termo vale:", opts: ["A) 30", "B) 32", "C) 35", "D) 27"], ans: 1, exp: "a₁₀ = 5 + (10 - 1) × 3 = 5 + 27 = 32." }]
+      },
+
+      // ATUALIDADES DO MERCADO FINANCEIRO (5)
+      { id: "atual-1", disc: "atual", title: "1. Bancos na Era Digital, Internet banking, Mobile banking e Open banking", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Open Finance (evolução do Open Banking): compartilhamento padronizado de dados e serviços financeiros mediante CONSENTIMENTO prévio, explícito e revogável do cliente, via APIs seguras sob regulação do Banco Central.",
+        cards: [{ q: "Qual o princípio central do Open Finance para o compartilhamento de dados?", a: "Consentimento prévio, explícito, com finalidade determinada e revogável a qualquer tempo pelo cliente." }],
+        questions: [{ id: "q-atual-1", stem: "No âmbito do Open Finance regulado pelo Banco Central do Brasil, o compartilhamento de dados cadastrais e transacionais depende:", opts: ["A) Apenas da autorização automática entre bancos parceiros.", "B) Do consentimento prévio e explícito do cliente, que pode revogá-lo a qualquer momento.", "C) De decisão judicial para cada operação.", "D) Exclusivamente de instituições sem fins lucrativos."], ans: 1, exp: "O cliente é o titular dos dados e controla o consentimento, prazo e revogação no Open Finance." }]
+      },
+      { id: "atual-2", disc: "atual", title: "2. Novos modelos de negócios, Fintechs, Startups, Big techs e Shadow banking", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Fintechs de crédito reguladas pelo CMN: SCD (Sociedade de Crédito Direto — empresta apenas com capital próprio, não capta do público) e SEP (Sociedade de Empréstimo entre Pessoas — plataforma peer-to-peer). Shadow banking: intermediação de crédito fora do sistema bancário tradicional.",
+        cards: [{ q: "Diferença entre SCD e SEP nas fintechs de crédito?", a: "SCD empresta capital próprio; SEP intermedeia empréstimos entre pessoas (peer-to-peer)." }],
+        questions: [{ id: "q-atual-2", stem: "A fintech regulada pelo Banco Central que realiza operações de empréstimo exclusivamente por meio de plataforma eletrônica utilizando apenas capital próprio é a:", opts: ["A) Sociedade de Empréstimo entre Pessoas (SEP)", "B) Sociedade de Crédito Direto (SCD)", "C) Cooperativa Singular de Crédito", "D) Corretora de Câmbio"], ans: 1, exp: "A SCD utiliza exclusivamente recursos próprios, vedada a captação de recursos do público." }]
+      },
+      { id: "atual-3", disc: "atual", title: "3. Funções da moeda; Dinheiro na era digital (Blockchain, Bitcoin, Cripto)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "3 funções clássicas da moeda: meio de troca, unidade de conta (medida de valor) e reserva de valor. Blockchain: livro-razão distribuído, imutável e descentralizado. Drex: moeda digital emitida pelo Banco Central (CBDC), com paridade 1:1 com o Real.",
+        cards: [{ q: "Quais são as três funções clássicas da moeda?", a: "Meio de troca, unidade de conta e reserva de valor." }],
+        questions: [{ id: "q-atual-3", stem: "Qual das alternativas apresenta corretamente as três funções clássicas da moeda na economia?", opts: ["A) Meio de troca, unidade de conta e reserva de valor.", "B) Lastro ouro, câmbio fixo e emissão primária.", "C) Crédito direto, liquidez imediata e taxa Selic.", "D) Depósito compulsório, open market e redesconto."], ans: 0, exp: "As funções clássicas da moeda são: meio de troca, unidade de conta (padrão de valor) e reserva de valor." }]
+      },
+      { id: "atual-4", disc: "atual", title: "4. Marketplace, Correspondentes bancários, Arranjos de pagamentos e PIX", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "PIX: arranjo de pagamentos instantâneos criado e gerido pelo Banco Central, funcionando 24/7. Correspondentes bancários: empresas contratadas por instituições financeiras para prestar serviços de atendimento (ex.: lotéricas, correios, comércios), sob responsabilidade da instituição contratante.",
+        cards: [{ q: "Quem é o instituidor e gestor do arranjo de pagamentos PIX?", a: "O Banco Central do Brasil (BCB)." }],
+        questions: [{ id: "q-atual-4", stem: "Sobre os correspondentes no País (correspondentes bancários), é correto afirmar que:", opts: ["A) São instituições financeiras independentes autorizadas a emitir moeda.", "B) Atuam por conta e sob as diretrizes da instituição financeira contratante, que responde pelo atendimento.", "C) Não podem receber pagamentos de boletos ou encaminhar propostas de crédito.", "D) Funcionam apenas em agências próprias do Banco Central."], ans: 1, exp: "Correspondentes não são bancos; prestam serviços em nome da instituição financeira contratante, que assume total responsabilidade." }]
+      },
+      { id: "atual-5", disc: "atual", title: "5. Segmentação, interações digitais e Transformação digital no SFN", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Omnichannel (atendimento integrado entre app, internet banking, WhatsApp, central e agência física sem perda de histórico), hiperpersonalização com IA/Big Data e bancarização digital.",
+        cards: [{ q: "O que significa estratégia Omnichannel no atendimento bancário?", a: "Integração fluida entre canais digitais e físicos para que o cliente continue sua jornada sem atritos." }],
+        questions: [{ id: "q-atual-5", stem: "A estratégia bancária que integra canais físicos e digitais de forma contínua, mantendo o histórico da jornada do cliente, denomina-se:", opts: ["A) Shadow banking", "B) Omnichannel", "C) Redesconto bancário", "D) Compulsório"], ans: 1, exp: "Omnichannel garante continuidade e experiência unificada entre diferentes canais de atendimento." }]
+      },
+
+      // MATEMÁTICA FINANCEIRA (4)
+      { id: "matfin-1", disc: "matfin", title: "1. Valor do dinheiro no tempo, Fluxos de caixa e Equivalência financeira", plannedMin: 60, realMin: 60, metaQ: 15, rev7: false, rev30: false,
+        summary: "Capitais em datas diferentes só podem ser somados ou comparados se levados para a mesma data focal usando a taxa de juros vigente ($VP = VF / (1+i)^n$).",
+        cards: [{ q: "Por que não se pode somar R$ 1.000 hoje com R$ 1.000 daqui a 6 meses diretamente?", a: "Devido ao valor do dinheiro no tempo; é preciso trazê-los à mesma data focal." }],
+        questions: [{ id: "q-matfin-1", stem: "Para comparar duas alternativas de pagamento em datas distintas no regime composto, deve-se:", opts: ["A) Somar os valores nominais diretamente.", "B) Descontar ou capitalizar os fluxos para uma mesma data focal.", "C) Dividir os valores pelo número de parcelas sem considerar juros.", "D) Utilizar apenas a média aritmética das datas."], ans: 1, exp: "A equivalência financeira exige trazer todos os fluxos de caixa para a mesma data focal." }]
+      },
+      { id: "matfin-2", disc: "matfin", title: "2. Juros simples (montante, juros, taxa, principal e prazo)", plannedMin: 60, realMin: 60, metaQ: 15, rev7: false, rev30: false,
+        summary: "Fórmulas: $J = C \\cdot i \\cdot t$ e $M = C(1 + i \\cdot t)$. Taxa e tempo devem estar na mesma unidade. No regime simples, taxas proporcionais são equivalentes (ex.: 2% a.m. = 24% a.a.).",
+        cards: [{ q: "Fórmula dos juros simples e do montante?", a: "J = C · i · t  |  M = C · (1 + i · t)." }],
+        questions: [{ id: "q-matfin-2", stem: "Um capital de R$ 2.000,00 aplicado a juros simples de 3% ao mês durante 5 meses gera um montante de:", opts: ["A) R$ 2.150,00", "B) R$ 2.300,00", "C) R$ 2.318,55", "D) R$ 2.600,00"], ans: 1, exp: "J = 2000 × 0,03 × 5 = R$ 300,00. Montante = 2000 + 300 = R$ 2.300,00." }]
+      },
+      { id: "matfin-3", disc: "matfin", title: "3. Juros compostos (montante, juros, taxa, principal e prazo)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Fórmula: $M = C(1 + i)^t$. Taxa equivalente: $(1 + i_{anual}) = (1 + i_{mensal})^{12}$. Taxa real ($r$): $(1 + i_{aparente}) = (1 + r)(1 + \\text{inflação})$.",
+        cards: [{ q: "Como calcular a taxa real (r) descontando a inflação (π) da taxa aparente (i)?", a: "(1 + i) = (1 + r) · (1 + π) → não basta subtrair!" }],
+        questions: [{ id: "q-matfin-3", stem: "Uma aplicação rendeu 10% no período em que a inflação foi de 10%. A taxa real de juros foi:", opts: ["A) 0%", "B) 1%", "C) -1%", "D) 20%"], ans: 0, exp: "(1 + 0,10) = (1 + r)(1 + 0,10) → 1 + r = 1 → r = 0%." }]
+      },
+      { id: "matfin-4", disc: "matfin", title: "4. Sistemas de amortização: Sistema Price e Sistema SAC", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "SAC (Sistema de Amortização Constante): amortização fixa ($A = SD_0 / n$), juros decrescentes, prestações decrescentes em PA. PRICE (Tabela Price / Francês): prestações constantes, amortização crescente e juros decrescentes. Em ambos, os juros de cada parcela incidem sobre o saldo devedor anterior.",
+        cards: [{ q: "Diferença principal entre SAC e Price quanto às prestações e amortizações?", a: "No SAC a amortização é constante e a prestação decresce; na Price a prestação é constante e a amortização cresce." }],
+        questions: [{ id: "q-matfin-4", stem: "Em um financiamento de R$ 60.000,00 em 12 meses pelo Sistema de Amortização Constante (SAC) à taxa de 1% a.m., o valor da primeira prestação será:", opts: ["A) R$ 5.000,00", "B) R$ 5.600,00", "C) R$ 5.500,00", "D) R$ 6.000,00"], ans: 1, exp: "Amortização = 60.000 / 12 = 5.000. Juros 1º mês = 1% de 60.000 = 600. Prestação 1 = 5.000 + 600 = R$ 5.600,00." }]
+      },
+
+      // CONHECIMENTOS BANCÁRIOS (12)
+      { id: "banc-1", disc: "bancarios", title: "1. Estrutura do SFN: Órgãos normativos, supervisores e operadores", plannedMin: 60, realMin: 70, metaQ: 20, rev7: false, rev30: false,
+        summary: "Órgãos Normativos (não executam, apenas definem diretrizes): CMN (moeda/crédito), CNSP (seguros privados) e CNPC (previdência fechada). Supervisores: BCB (supervisiona bancos/financeiras), CVM (valores mobiliários/ações/debêntures), SUSEP e PREVIC. Banco do Brasil é operador (banco múltiplo com carteira comercial).",
+        cards: [{ q: "Quais são os 3 órgãos normativos do Sistema Financeiro Nacional?", a: "CMN (Conselho Monetário Nacional), CNSP e CNPC." }],
+        questions: [{ id: "q-banc-1", stem: "No Sistema Financeiro Nacional, o órgão normativo máximo responsável por formular a política da moeda e do crédito é o:", opts: ["A) Banco Central do Brasil (BCB)", "B) Conselho Monetário Nacional (CMN)", "C) Banco do Brasil (BB)", "D) Comissão de Valores Mobiliários (CVM)"], ans: 1, exp: "O CMN é o órgão normativo máximo do SFN; o BCB é o supervisor/executor." }]
+      },
+      { id: "banc-2", disc: "bancarios", title: "2. Mercados monetário, de crédito, de capitais e cambial", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Monetário: liquidez de curtíssimo prazo e controle da Selic. Crédito: intermediação financeira tradicional (bancos captam e emprestam). Capitais: financiamento de médio/longo prazo direto via valores mobiliários (ações, debêntures), supervisionado pela CVM. Cambial: compra e venda de moedas estrangeiras.",
+        cards: [{ q: "Qual órgão supervisiona o Mercado de Capitais no Brasil?", a: "Comissão de Valores Mobiliários (CVM)." }],
+        questions: [{ id: "q-banc-2", stem: "A emissão pública de debêntures e ações por companhias abertas ocorre no âmbito do mercado:", opts: ["A) Monetário", "B) De Capitais", "C) Cambial", "D) Interbancário de reservas"], ans: 1, exp: "Ações e debêntures são valores mobiliários negociados no Mercado de Capitais sob supervisão da CVM." }]
+      },
+      { id: "banc-3", disc: "bancarios", title: "3. Moeda e Política Monetária (SELIC, COPOM, Quantitative Easing, Compulsório)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Instrumentos clássicos de política monetária do BCB: 1) Open Market (compra/venda de títulos públicos — mais ágil); 2) Depósito Compulsório; 3) Redesconto Bancário. Para conter inflação (política contracionista): sobe Selic, aumenta compulsório e vende títulos no open market.",
+        cards: [{ q: "Quais são os 3 instrumentos clássicos de política monetária do Banco Central?", a: "Open Market (mercado aberto), Depósito Compulsório e Redesconto." }],
+        questions: [{ id: "q-banc-3", stem: "Para executar uma política monetária contracionista e conter pressões inflacionárias, o Banco Central pode:", opts: ["A) Reduzir a alíquota do depósito compulsório.", "B) Comprar títulos públicos no mercado aberto (open market).", "C) Elevar a meta da taxa Selic e aumentar o recolhimento compulsório.", "D) Reduzir a taxa de redesconto bancário."], ans: 2, exp: "Elevar Selic e compulsório reduz a liquidez na economia, caracterizando política monetária contracionista." }]
+      },
+      { id: "banc-4", disc: "bancarios", title: "4. Orçamento público, títulos do Tesouro Nacional e dívida pública", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Principais títulos do Tesouro Direto: Tesouro Selic (LFT — pós-fixado, menor volatilidade); Tesouro Prefixado (LTN — taxa definida na compra); Tesouro IPCA+ (NTN-B Principal — híbrido: inflação IPCA + taxa real fixa).",
+        cards: [{ q: "Qual título público protege o investidor contra a inflação mais uma taxa fixa?", a: "Tesouro IPCA+ (NTN-B)." }],
+        questions: [{ id: "q-banc-4", stem: "O título público federal cuja rentabilidade está atrelada exclusivamente à variação da taxa básica de juros da economia é o:", opts: ["A) Tesouro Prefixado (LTN)", "B) Tesouro Selic (LFT)", "C) Tesouro IPCA+ (NTN-B)", "D) Certificado de Depósito Bancário (CDB)"], ans: 1, exp: "A Letra Financeira do Tesouro (LFT), conhecida como Tesouro Selic, é pós-fixada e acompanha a taxa Selic." }]
+      },
+      { id: "banc-5", disc: "bancarios", title: "5. Produtos Bancários (Cartões, CDC, Crédito Rural, Poupança, Consórcio, Seguros)", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "FGC garante até R$ 250 mil por CPF/instituição (teto de R$ 1 milhão a cada 4 anos) para Poupança, CDB, RDB, LCI e LCA. NÃO cobre fundos de investimento, ações, debêntures nem VGBL/PGBL. Rendimento da poupança: Selic > 8,5% a.a. rende 0,5% a.m. + TR; Selic <= 8,5% a.a. rende 70% da Selic + TR.",
+        cards: [{ q: "Qual o rendimento da poupança quando a Selic está acima de 8,5% ao ano?", a: "0,5% ao mês + Taxa Referencial (TR)." }],
+        questions: [{ id: "q-banc-5", stem: "Qual dos produtos financeiros abaixo NÃO conta com a cobertura ordinária do Fundo Garantidor de Créditos (FGC)?", opts: ["A) Caderneta de Poupança", "B) CDB (Certificado de Depósito Bancário)", "C) LCI e LCA", "D) Cotas de Fundos de Investimento"], ans: 3, exp: "Fundos de investimento possuem patrimônio próprio (CNPJ separado do banco) e não são garantidos pelo FGC." }]
+      },
+      { id: "banc-6", disc: "bancarios", title: "6. Mercado de Câmbio (Instituições, Regimes fixo/flutuante, Taxas nominal/real)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "No Brasil vigora o regime de câmbio flutuante (flutuação suja, pois o BCB pode intervir via leilões/swaps para conter volatilidade excessiva). Desvalorização do Real (dólar sobe) favorece exportadores e encarece importações.",
+        cards: [{ q: "Qual regime cambial vigora atualmente no Brasil?", a: "Câmbio flutuante (flutuação suja, com intervenções pontuais do BCB)." }],
+        questions: [{ id: "q-banc-6", stem: "Uma desvalorização acentuada do Real frente ao Dólar tende a:", opts: ["A) Baratear produtos importados e viagens ao exterior.", "B) Aumentar a competitividade das exportações brasileiras em reais.", "C) Reduzir automaticamente a taxa Selic.", "D) Eliminar a necessidade de contrato de câmbio."], ans: 1, exp: "Com o dólar mais valorizado, exportadores recebem mais reais por cada dólar vendido no exterior." }]
+      },
+      { id: "banc-7", disc: "bancarios", title: "7. Dinâmica do Mercado (Interbancário, Tesouraria, Varejo, Curva de juros)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "CDI (Certificado de Depósito Interbancário): títulos emitidos entre bancos para fechar o caixa diário, lastreando a taxa DI (referência da renda fixa privada). Spread bancário: diferença entre a taxa cobrada no empréstimo e a taxa paga na captação.",
+        cards: [{ q: "O que é o spread bancário?", a: "A diferença entre a taxa de juros cobrada pelos bancos nas operações de crédito e a taxa paga aos aplicadores na captação." }],
+        questions: [{ id: "q-banc-7", stem: "A diferença entre a taxa média cobrada pelos bancos na concessão de crédito e o custo de captação dos recursos denomina-se:", opts: ["A) Compulsório", "B) Spread bancário", "C) Redesconto", "D) Taxa Referencial"], ans: 1, exp: "Spread bancário é a margem bruta entre captação e aplicação de crédito (inclui inadimplência, impostos, custos administrativos e margem)." }]
+      },
+      { id: "banc-8", disc: "bancarios", title: "8. Garantias do SFN (Aval, Fiança, Penhor, Alienação Fiduciária, Hipoteca)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Garantias Pessoais (fidejussórias): Aval (exclusivo de títulos de crédito, autônomo) e Fiança (contratual, possui benefício de ordem). Garantias Reais: Penhor (bens móveis com tradição), Hipoteca (imóveis, propriedade fica com o devedor) e Alienação Fiduciária (credor fica com propriedade resolúvel até quitação — muito usada em veículos e imóveis).",
+        cards: [{ q: "Qual a diferença entre Hipoteca e Alienação Fiduciária de imóvel?", a: "Na hipoteca o imóvel permanece em nome do devedor; na alienação fiduciária a propriedade resolúvel é transferida ao credor até a quitação." }],
+        questions: [{ id: "q-banc-8", stem: "A garantia pessoal típica de títulos de crédito (como nota promissória e letra de câmbio), dotada de autonomia, é o(a):", opts: ["A) Hipoteca", "B) Penhor mercantil", "C) Aval", "D) Alienação fiduciária"], ans: 2, exp: "Aval é garantia pessoal exclusiva de títulos de crédito; fiança é garantia pessoal contratual." }]
+      },
+      { id: "banc-9", disc: "bancarios", title: "9. Lavagem de Dinheiro (Lei 9.613/98, Circular 3.978/20, Carta-Circular 4.001)", plannedMin: 60, realMin: 65, metaQ: 20, rev7: false, rev30: false,
+        summary: "3 fases da lavagem de dinheiro (COI): Colocação (inserir dinheiro ilícito no sistema), Ocultação (dificultar rastreamento com múltiplas transferências/empresas de fachada) e Integração (incorporar formalmente à economia). Comunicações ao COAF: operações em espécie >= R$ 50 mil (comunicação automática/objetiva); suspeitas comunicadas até o dia útil seguinte, sem dar ciência ao cliente (tipping-off proibido). Guarda de documentos: mínimo 10 anos (Circular 3.978).",
+        cards: [{ q: "Quais são as 3 etapas da lavagem de dinheiro e para qual órgão são enviadas as comunicações?", a: "Colocação, Ocultação e Integração. Comunicações enviadas ao COAF." }],
+        questions: [{ id: "q-banc-9", stem: "De acordo com a Lei 9.613/98 e normas do BCB sobre prevenção à lavagem de dinheiro, ao identificar operação suspeita, a instituição financeira deve comunicar ao:", opts: ["A) Cliente envolvido, antes de informar às autoridades.", "B) COAF, abstendo-se de dar ciência de tal ato ao cliente.", "C) Ministério da Justiça, após 30 dias de investigação interna.", "D) FGC, para bloqueio imediato do saldo."], ans: 1, exp: "A comunicação ao COAF deve ser feita sem dar ciência ao cliente (sigilo da comunicação)." }]
+      },
+      { id: "banc-10", disc: "bancarios", title: "10. Autorregulação Bancária e Sigilo Bancário (LC 105/2001)", plannedMin: 60, realMin: 28, metaQ: 15, rev7: false, rev30: false,
+        summary: "LC 105/2001: instituições financeiras devem conservar sigilo em suas operações ativas e passivas. NÃO constitui violação de sigilo: troca de informações entre instituições para fins cadastrais, fornecimento de informações ao BCB/CVM no exercício de fiscalização e comunicação ao COAF.",
+        cards: [{ q: "Comunicar operação suspeita ao COAF viola o sigilo bancário da LC 105/2001?", a: "Não. A própria LC 105/2001 exclui expressamente as comunicações de ilícitos às autoridades competentes." }],
+        questions: [{ id: "q-banc-10", stem: "Nos termos da Lei Complementar nº 105/2001, NÃO constitui violação do dever de sigilo bancário:", opts: ["A) A divulgação de extrato de cliente à imprensa.", "B) A comunicação às autoridades competentes da prática de ilícitos penais ou administrativos (como ao COAF).", "C) O repasse de saldo de conta corrente a familiares sem autorização.", "D) A venda de lista de movimentações financeiras a empresas de marketing."], ans: 1, exp: "Art. 1º, § 3º, IV da LC 105/2001: a comunicação de ilícitos às autoridades competentes não viola o sigilo bancário." }]
+      },
+      { id: "banc-11", disc: "bancarios", title: "11. LGPD (Lei 13.709/2018) e Lei Anticorrupção (Lei 12.846/13 e Dec. 11.129/22)", plannedMin: 60, realMin: 75, metaQ: 20, rev7: false, rev30: false,
+        summary: "LGPD: Dado pessoal sensível (origem racial/étnica, convicção religiosa, opinião política, saúde, vida sexual, dado genético/biométrico). Bases legais incluem consentimento, obrigação legal, execução de contrato e proteção ao crédito. Lei Anticorrupção (12.846/13): responsabilização OBJETIVA administrativa e civil de pessoas jurídicas por atos contra a administração pública (multa de 0,1% a 20% do faturamento bruto).",
+        cards: [{ q: "Qual o tipo de responsabilidade da pessoa jurídica na Lei Anticorrupção (Lei 12.846/2013)?", a: "Responsabilidade objetiva (independe de comprovação de culpa ou dolo da empresa)." }],
+        questions: [{ id: "q-banc-11", stem: "Segundo a LGPD (Lei 13.709/2018), qual dos dados abaixo é classificado como 'dado pessoal sensível'?", opts: ["A) Número de CPF", "B) Endereço residencial", "C) Dado biométrico utilizado para autenticação", "D) Profissão declarada no cadastro"], ans: 2, exp: "Dados biométricos, de saúde, origem racial, convicção religiosa e filiação sindical/política são dados pessoais sensíveis." }]
+      },
+      { id: "banc-12", disc: "bancarios", title: "12. Segurança Cibernética (Res. CMN 4.893/21), Ética BB e Resp. Socioambiental", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Res. CMN 4.893/2021: instituições financeiras devem implementar política de segurança cibernética e plano de ação/resposta a incidentes, inclusive na contratação de serviços relevantes de processamento e armazenamento em nuvem (cloud computing).",
+        cards: [{ q: "O que exige a Resolução CMN 4.893/2021 quanto à computação em nuvem?", a: "Política de segurança cibernética, avaliação prévia do provedor, acesso aos dados pelo BCB e plano de continuidade de negócios." }],
+        questions: [{ id: "q-banc-12", stem: "De acordo com a Resolução CMN nº 4.893/2021, a política de segurança cibernética das instituições financeiras deve contemplar:", opts: ["A) Apenas computadores físicos dentro das agências, excluindo serviços em nuvem.", "B) Controles de autenticação, criptografia, prevenção de intrusão e requisitos para contratação de serviços em nuvem.", "C) A dispensa de plano de resposta a incidentes relevantes.", "D) O compartilhamento aberto de chaves criptográficas com terceiros."], ans: 1, exp: "A Res. CMN 4.893/21 abrange controles técnicos, resposta a incidentes e governança rigorosa para cloud computing." }]
+      },
+
+      // INFORMÁTICA (8)
+      { id: "info-1", disc: "info", title: "1. Sistemas Operacionais: Windows 10 (32/64 bits) e Linux (SUSE SLES 15 SP2)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Atalhos Windows 10: Win+E (Explorador), Win+D (Área de trabalho), Win+L (Bloquear), Ctrl+Shift+Esc (Gerenciador de Tarefas). Linux SUSE SLES 15 (sistema cobrado pelo BB!): gerenciador de pacotes Zypper / YaST; comandos ls, cd, cp, mv, rm, chmod, grep, ps, top.",
+        cards: [{ q: "Qual o gerenciador de pacotes e a ferramenta de administração do SUSE Linux (SLES 15)?", a: "Zypper (linha de comando) e YaST (ferramenta de configuração)." }],
+        questions: [{ id: "q-info-1", stem: "No ambiente Linux SUSE Enterprise Server (SLES 15), o utilitário de linha de comando utilizado para instalar, atualizar e remover pacotes de software é o:", opts: ["A) apt-get", "B) zypper", "C) chkdsk", "D) regedit"], ans: 1, exp: "O SUSE Linux utiliza RPM como formato de pacote e o Zypper (além do YaST) como gerenciador." }]
+      },
+      { id: "info-2", disc: "info", title: "2. Edição de textos e apresentações: Word 365 e PowerPoint 365", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Word 365: Mala Direta (guia Correspondências), Controlar Alterações (guia Revisão), Sumário automático (baseado nos estilos Título 1, Título 2). PowerPoint 365: Slide Mestre (guia Exibir — padroniza layout/logo em todos os slides), F5 (inicia do começo), Shift+F5 (inicia do slide atual).",
+        cards: [{ q: "Diferença entre F5 e Shift+F5 no PowerPoint 365?", a: "F5 inicia a apresentação do primeiro slide; Shift+F5 inicia do slide atual." }],
+        questions: [{ id: "q-info-2", stem: "Para alterar a fonte e o logotipo padrão de todos os slides de uma apresentação no PowerPoint 365 de uma só vez, deve-se editar o:", opts: ["A) Painel de Animação", "B) Slide Mestre", "C) Modo de Exibição de Leitura", "D) Gerenciador de Macros"], ans: 1, exp: "O Slide Mestre controla a hierarquia e o layout padrão de todos os slides da apresentação." }]
+      },
+      { id: "info-3", disc: "info", title: "3. Planilhas eletrônicas: Microsoft Excel 365 (Fórmulas, funções e gráficos)", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Referências: A1 (relativa), $A$1 (absoluta — trava linha e coluna), $A1 ou A$1 (mista). Funções chave: PROCV / PROCX, SE, SOMASE, CONT.SE, SEERRO, MÉDIA, MAIOR, MENOR. Separador ';' indica argumentos; ':' indica intervalo contínuo.",
+        cards: [{ q: "O que significa a referência $B$4 em uma fórmula do Excel?", a: "Referência absoluta: ao copiar/arrastar a fórmula, tanto a coluna B quanto a linha 4 permanecem fixas." }],
+        questions: [{ id: "q-info-3", stem: "No Excel 365, a função =CONT.SE(A1:A10; \">50\") tem como finalidade:", opts: ["A) Somar os valores maiores que 50 no intervalo.", "B) Contar quantas células no intervalo possuem valor maior que 50.", "C) Calcular a média dos números acima de 50.", "D) Retornar o maior valor do intervalo."], ans: 1, exp: "CONT.SE conta a quantidade de células dentro do intervalo que atendem ao critério especificado." }]
+      },
+      { id: "info-4", disc: "info", title: "4. Segurança da Informação, Hardening, Antimalware, Firewall e USB", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Pilares CID: Confidencialidade, Integridade, Disponibilidade (+ Autenticidade). Malwares: Ransomware (sequestra dados com criptografia e exige resgate), Trojan (Cavalo de Troia — aparenta ser útil e abre portas), Phishing (engenharia social por e-mail/site falso), Worm (autorreplicação pela rede sem hospedeiro). Hardening: endurecimento/redução da superfície de ataque.",
+        cards: [{ q: "Qual malware criptografa os arquivos da vítima e exige pagamento de resgate?", a: "Ransomware." }],
+        questions: [{ id: "q-info-4", stem: "O tipo de código malicioso que torna inacessíveis os dados armazenados em um equipamento, geralmente usando criptografia, e exige pagamento de resgate para restabelecer o acesso é o:", opts: ["A) Spyware", "B) Adware", "C) Ransomware", "D) Rootkit"], ans: 2, exp: "Ransomware sequestra dados mediante criptografia e exige resgate (ransom)." }]
+      },
+      { id: "info-5", disc: "info", title: "5. Gerenciamento de arquivos/pastas, Redes de computadores, Internet e Intranet", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Protocolos: HTTP/HTTPS (páginas web — HTTPS usa TLS/SSL na porta 443), SMTP (envio de e-mail), POP3 (baixa e-mails) e IMAP (sincroniza e-mails no servidor), DNS (traduz nome de domínio em endereço IP), VPN (túnel criptografado sobre rede pública). Intranet: rede privada interna com mesmas tecnologias da Internet.",
+        cards: [{ q: "Diferença entre SMTP, POP3 e IMAP?", a: "SMTP envia e-mails; POP3 baixa para o dispositivo; IMAP sincroniza pastas diretamente no servidor." }],
+        questions: [{ id: "q-info-5", stem: "O protocolo responsável por traduzir nomes de domínios (como bb.com.br) em endereços IP numéricos é o:", opts: ["A) DHCP", "B) DNS", "C) SMTP", "D) FTP"], ans: 1, exp: "DNS (Domain Name System) realiza a resolução de nomes de domínio para endereços IP." }]
+      },
+      { id: "info-6", disc: "info", title: "6. Navegadores (Edge e Firefox), Busca na Web, E-mail, Fóruns e Wikis", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Navegação privativa (InPrivate no Edge / Janela Privativa no Firefox): não salva histórico, cookies e dados de formulário localmente após fechar, mas NÃO torna o usuário anônimo para o provedor de internet ou site acessado. Atalhos: Ctrl+Shift+T (reabre aba fechada), Ctrl+H (histórico), Ctrl+J (downloads).",
+        cards: [{ q: "A navegação privativa esconde sua atividade do provedor de internet ou da rede da empresa?", a: "Não. Ela apenas impede que o navegador salve histórico e cookies localmente no computador." }],
+        questions: [{ id: "q-info-6", stem: "Ao utilizar o modo de navegação InPrivate no Microsoft Edge, o navegador:", opts: ["A) Oculta o endereço IP do computador para todos os sites.", "B) Impede que o provedor de internet registre o tráfego.", "C) Não armazena histórico de navegação, cookies e dados temporários após fechar as janelas privativas.", "D) Bloqueia automaticamente qualquer download de arquivos."], ans: 2, exp: "A navegação privativa evita registros locais no dispositivo, sem mascarar o IP na rede." }]
+      },
+      { id: "info-7", disc: "info", title: "7. Redes Sociais, Inteligência de Negócio (BI) e Fundamentos de Análise de Dados", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Business Intelligence (BI): ETL (Extract, Transform, Load), Data Warehouse (repositório estruturado integrado para análise histórica) e Data Lake (dados brutos estruturados e não estruturados). Big Data (5 Vs): Volume, Velocidade, Variedade, Veracidade e Valor.",
+        cards: [{ q: "O que significa a sigla ETL em Business Intelligence?", a: "Extract (Extrair), Transform (Transformar) e Load (Carregar)." }],
+        questions: [{ id: "q-info-7", stem: "No processo de Business Intelligence (BI), a etapa responsável por extrair dados de fontes diversas, padronizá-los e carregá-los em um Data Warehouse denomina-se:", opts: ["A) Phishing", "B) ETL", "C) Hardening", "D) DHCP"], ans: 1, exp: "ETL (Extract, Transform, Load) prepara e carrega os dados para análise gerencial." }]
+      },
+      { id: "info-8", disc: "info", title: "8. Educação a distância, Multimídia e Trabalho remoto (Teams, Webex, Drive)", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Modelos de computação em nuvem: IaaS (Infraestrutura — servidores/redes), PaaS (Plataforma — ambiente de desenvolvimento) e SaaS (Software como Serviço — ex.: Microsoft 365, Google Drive, Teams, Webex).",
+        cards: [{ q: "Microsoft Teams, Webex e Google Drive são exemplos de qual modelo de nuvem?", a: "SaaS (Software as a Service / Software como Serviço)." }],
+        questions: [{ id: "q-info-8", stem: "Ferramentas colaborativas acessadas via navegador ou aplicativo, como Microsoft Teams e Google Drive, enquadram-se no modelo de computação em nuvem:", opts: ["A) IaaS (Infraestrutura como Serviço)", "B) PaaS (Plataforma como Serviço)", "C) SaaS (Software como Serviço)", "D) DaaS (Hardware físico local)"], ans: 2, exp: "Aplicações prontas para uso final hospedadas na nuvem caracterizam SaaS." }]
+      },
+
+      // VENDAS E NEGOCIAÇÃO (10)
+      { id: "vendas-1", disc: "vendas", title: "1. Estratégia empresarial (Forças competitivas, SWOT, Imagem e Posicionamento)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Matriz SWOT (FOFA): Ambiente Interno controlável = Forças (Strengths) e Fraquezas (Weaknesses); Ambiente Externo incontrolável = Oportunidades (Opportunities) e Ameaças (Threats). 5 Forças de Porter: rivalidade entre concorrentes, poder de barganha dos clientes, poder dos fornecedores, ameaça de novos entrantes e produtos substitutos.",
+        cards: [{ q: "Na Matriz SWOT, quais fatores são internos e quais são externos?", a: "Internos: Forças e Fraquezas. Externos: Oportunidades e Ameaças." }],
+        questions: [{ id: "q-vendas-1", stem: "Na análise SWOT aplicada a uma instituição financeira, a entrada de novas fintechs no mercado e mudanças na taxa Selic são classificadas como fatores:", opts: ["A) Internos (Forças e Fraquezas)", "B) Externos (Oportunidades e Ameaças)", "C) Operacionais internos exclusivamente", "D) Controláveis pela gerência da agência"], ans: 1, exp: "Concorrentes e cenário macroeconômico pertencem ao ambiente externo (Oportunidades e Ameaças)." }]
+      },
+      { id: "vendas-2", disc: "vendas", title: "2. Segmentação de mercado, Valor percebido e Gestão da experiência do cliente", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Critérios de segmentação: geográfica, demográfica, psicográfica (estilo de vida/valores) e comportamental (benefícios buscados, taxa de uso, fidelidade). Valor percebido = Benefícios percebidos menos Custos totais (monetário, tempo, esforço).",
+        cards: [{ q: "Quais são os 4 critérios clássicos de segmentação de mercado?", a: "Geográfica, Demográfica, Psicográfica e Comportamental." }],
+        questions: [{ id: "q-vendas-2", stem: "Quando um banco agrupa clientes com base na frequência de uso do aplicativo e nos benefícios buscados nas aplicações financeiras, utiliza segmentação:", opts: ["A) Geográfica", "B) Demográfica", "C) Comportamental", "D) Climática"], ans: 2, exp: "Conhecimento, atitude, uso ou resposta a um produto definem a segmentação comportamental." }]
+      },
+      { id: "vendas-3", disc: "vendas", title: "3. Aprendizagem organizacional e Características dos serviços (4 Is/Pereceb.)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "4 Características dos Serviços (IHIP): Intangibilidade (não pode ser tocado antes da compra), Inseparabilidade (produção e consumo simultâneos), Variabilidade/Heterogeneidade (depende de quem, quando e onde presta) e Perecibilidade (não pode ser estocado).",
+        cards: [{ q: "Quais são as 4 características fundamentais dos serviços?", a: "Intangibilidade, Inseparabilidade, Variabilidade (Heterogeneidade) e Perecibilidade." }],
+        questions: [{ id: "q-vendas-3", stem: "O fato de um atendimento bancário não poder ser armazenado em estoque para venda futura ilustra a característica dos serviços denominada:", opts: ["A) Intangibilidade", "B) Perecibilidade", "C) Inseparabilidade", "D) Tangibilidade"], ans: 1, exp: "Perecibilidade significa que serviços não podem ser estocados." }]
+      },
+      { id: "vendas-4", disc: "vendas", title: "4. Gestão da qualidade em serviços e Padrões de qualidade no atendimento", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "5 Dimensões da Qualidade em Serviços (SERVQUAL): Confiabilidade (cumprir o prometido com precisão), Responsividade/Presteza (disposição para ajudar rápido), Segurança (conhecimento e cortesia que geram confiança), Empatia (atenção individualizada) e Tangíveis (instalações, equipamentos, aparência).",
+        cards: [{ q: "Quais são as 5 dimensões da qualidade em serviços (SERVQUAL)?", a: "Confiabilidade, Responsividade (Presteza), Segurança, Empatia e Tangíveis." }],
+        questions: [{ id: "q-vendas-4", stem: "Na avaliação da qualidade em serviços bancários, a capacidade de prestar o serviço prometido de modo confiável e com precisão corresponde à dimensão:", opts: ["A) Tangibilidade", "B) Confiabilidade", "C) Empatia", "D) Perecibilidade"], ans: 1, exp: "Confiabilidade é entregar exatamente o que foi prometido, sem erros e no prazo." }]
+      },
+      { id: "vendas-5", disc: "vendas", title: "5. Técnicas de vendas (Pré-abordagem ao pós-vendas) e Canais remotos", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Etapas da venda consultiva: Prospecção -> Pré-abordagem (pesquisa do perfil) -> Abordagem -> Levantamento de necessidades (escuta ativa/perguntas abertas) -> Apresentação de valor -> Contorno de objeções -> Fechamento -> Pós-venda (fidelização).",
+        cards: [{ q: "Qual o objetivo da etapa de levantamento de necessidades na venda consultiva?", a: "Diagnosticar o problema ou objetivo real do cliente antes de ofertar o produto adequado." }],
+        questions: [{ id: "q-vendas-5", stem: "Na venda consultiva de produtos bancários, antes de apresentar soluções financeiras ao cliente, o atendente deve priorizar:", opts: ["A) O fechamento imediato sob pressão.", "B) O levantamento de necessidades por meio de escuta ativa e perguntas abertas.", "C) A venda casada de seguros obrigatórios.", "D) A recusa de objeções sem ouvi-las."], ans: 1, exp: "A venda consultiva baseia-se no diagnóstico das necessidades reais do cliente." }]
+      },
+      { id: "vendas-6", disc: "vendas", title: "6. Marketing Digital (Leads, Copywriting, Gatilhos mentais, Inbound marketing)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Inbound Marketing (atração por conteúdo relevante — permissão) vs. Outbound (interrupção ativa). Funil de vendas: Topo (aprendizado/descoberta), Meio (consideração da solução — geração de Leads) e Fundo (decisão de compra). Gatilhos mentais: escassez, urgência, prova social, autoridade e reciprocidade.",
+        cards: [{ q: "Diferença entre Inbound Marketing e Outbound Marketing?", a: "Inbound atrai o cliente com conteúdo útil; Outbound vai atrás interrompendo com anúncios/ligações ativas." }],
+        questions: [{ id: "q-vendas-6", stem: "A estratégia de marketing digital que busca atrair clientes potenciais oferecendo conteúdo educativo e relevante antes da oferta comercial chama-se:", opts: ["A) Outbound Marketing", "B) Inbound Marketing", "C) Venda Casada", "D) Telemarketing frio"], ans: 1, exp: "Inbound Marketing (marketing de atração) conquista o interesse do cliente por meio de conteúdo de valor." }]
+      },
+      { id: "vendas-7", disc: "vendas", title: "7. Ética em vendas e Comportamento do consumidor", plannedMin: 60, realMin: 0, metaQ: 15, rev7: false, rev30: false,
+        summary: "Venda casada é prática abusiva proibida pelo CDC e pelas normas bancárias (condicionar a concessão de crédito à contratação de seguro ou título de capitalização). Transparência no Custo Efetivo Total (CET) é obrigatória.",
+        cards: [{ q: "Condicionar a aprovação de um empréstimo à compra de um título de capitalização é permitido?", a: "Não. Configura venda casada, prática abusiva vedada pelo CDC e pelo CMN." }],
+        questions: [{ id: "q-vendas-7", stem: "Condicionar a liberação de crédito pessoal à contratação simultânea de um título de capitalização caracteriza:", opts: ["A) Cross-selling ético", "B) Venda casada (prática abusiva proibida)", "C) Fidelização compulsória legal", "D) Desconto condicionado"], ans: 1, exp: "Condicionar um produto/serviço a outro sem opção ao consumidor é venda casada, proibida pelo art. 39, I do CDC." }]
+      },
+      { id: "vendas-8", disc: "vendas", title: "8. Política de Relacionamento (Res. CMN 4.949/21) e Ouvidoria (Res. 4.860/20)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Res. CMN 4.949/2021: princípios de ética, responsabilidade, transparência e diligência no relacionamento com clientes (inclusive vulneráveis). Res. CMN 4.860/2020 (Ouvidoria): atua em última instância (após SAC/canais primários); prazo de resposta ao demandante de até 10 dias úteis (prorrogável por mais 10 dias úteis em casos excepcionais).",
+        cards: [{ q: "Qual o prazo padrão de resposta da Ouvidoria bancária segundo a Res. CMN 4.860/2020?", a: "Até 10 dias úteis (prorrogável excepcionalmente por igual período)." }],
+        questions: [{ id: "q-vendas-8", stem: "Nos termos da Resolução CMN nº 4.860/2020, a Ouvidoria das instituições financeiras atua como canal de última instância e deve responder às demandas no prazo padrão de até:", opts: ["A) 2 dias úteis", "B) 5 dias corridos", "C) 10 dias úteis", "D) 30 dias corridos"], ans: 2, exp: "O prazo regulamentar da Ouvidoria é de até 10 dias úteis." }]
+      },
+      { id: "vendas-9", disc: "vendas", title: "9. Estatuto da Pessoa com Deficiência (Lei 13.146/2015)", plannedMin: 60, realMin: 0, metaQ: 20, rev7: false, rev30: false,
+        summary: "Lei 13.146/2015: assegura atendimento prioritário e acessível (inclusive em canais digitais, autoatendimento e Libras), proíbe qualquer discriminação ou cobrança adicional por recursos de acessibilidade e garante plena capacidade civil.",
+        cards: [{ q: "A instituição financeira pode cobrar tarifa extra para emitir contrato em Braille ou formato acessível?", a: "Não. É expressamente proibida a cobrança de valores adicionais por recursos de acessibilidade." }],
+        questions: [{ id: "q-vendas-9", stem: "De acordo com a Lei Brasileira de Inclusão (Lei nº 13.146/2015), no atendimento bancário à pessoa com deficiência:", opts: ["A) É permitido cobrar taxa administrativa pela emissão de documentos em formato acessível.", "B) Deve ser garantido atendimento prioritário e acessível, vedada qualquer cobrança adicional.", "C) O atendimento digital está dispensado de requisitos de acessibilidade.", "D) A pessoa com deficiência depende sempre de curador para abrir conta."], ans: 1, exp: "O Estatuto garante atendimento prioritário, acessibilidade plena e proíbe cobrança adicional." }]
+      },
+      { id: "vendas-10", disc: "vendas", title: "10. Código de Defesa do Consumidor — CDC (Lei 8.078/1990)", plannedMin: 60, realMin: 0, metaQ: 25, rev7: false, rev30: false,
+        summary: "Súmula 297 STJ: o CDC é aplicável às instituições financeiras. Direito de arrependimento (Art. 49): 7 dias corridos a contar da assinatura ou recebimento para contratações fora do estabelecimento comercial (internet/telefone), com devolução integral corrigida. Responsabilidade do fornecedor pelo fato/defeito do serviço é objetiva.",
+        cards: [{ q: "Qual o prazo de arrependimento para contratação bancária feita pela internet ou telefone (Art. 49 CDC)?", a: "7 dias corridos a partir da assinatura ou do ato de recebimento." }],
+        questions: [{ id: "q-vendas-10", stem: "Conforme o art. 49 do Código de Defesa do Consumidor, o cliente que contrata um serviço financeiro fora do estabelecimento comercial (pela internet) pode desistir no prazo de:", opts: ["A) 3 dias úteis", "B) 7 dias corridos", "C) 15 dias corridos", "D) 30 dias úteis"], ans: 1, exp: "Art. 49 do CDC assegura o prazo de reflexão/arrependimento de 7 dias corridos." }]
+      }
+    ];
+
+    const INITIAL_SCHEDULE = [
+      { id: "s1", day: "Segunda-feira", slot: "Ônibus (Ida/Volta)", disc: "Conhecimentos Bancários", focus: "Áudio-Lei: Lei 9.613/98 (Lavagem) e LC 105/01 (Sigilo)", protocol: "Escuta ativa + revisão mental de prazos", planned: 30, real: 55 },
+      { id: "s2", day: "Segunda-feira", slot: "Noite — 20h30 às 21h30", disc: "Conhecimentos Bancários", focus: "Sistema Financeiro Nacional (SFN) e Órgãos Reguladores", protocol: "20m Resumo + 40m (15 questões Cesgranrio)", planned: 60, real: 110 },
+      { id: "s3", day: "Segunda-feira", slot: "Noite — 21h30 às 22h30", disc: "Língua Portuguesa", focus: "Compreensão de Textos, Ortografia e Classes de Palavras", protocol: "20m Gramática + 40m (15 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s4", day: "Terça-feira", slot: "Ônibus (Ida/Volta)", disc: "Vendas e Negociação", focus: "Áudio-Lei: CDC (Lei 8.078/90) e Estatuto PcD (Lei 13.146)", protocol: "Escuta ativa de artigos-chave no trajeto", planned: 30, real: 35 },
+      { id: "s5", day: "Terça-feira", slot: "Noite — 20h30 às 21h30", disc: "Vendas e Negociação", focus: "Estratégia Empresarial, Segmentação e Valor Percebido", protocol: "20m Resumo + 40m (20 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s6", day: "Terça-feira", slot: "Noite — 21h30 às 22h30", disc: "Conhecimentos de Informática", focus: "Windows 10, Linux (SUSE SLES 15) e Gerenciamento de Arquivos", protocol: "20m Atalhos/Comandos + 40m (15 questões)", planned: 60, real: 0 },
+      { id: "s7", day: "Quarta-feira", slot: "Ônibus (Ida/Volta)", disc: "Atualidades Merc. Financeiro", focus: "Open Banking, PIX, Fintechs, Shadow Banking e Cripto", protocol: "Leitura leve/podcast sobre inovação financeira", planned: 30, real: 47 },
+      { id: "s8", day: "Quarta-feira", slot: "Noite — 20h30 às 21h30", disc: "Matemática Financeira", focus: "Valor do Dinheiro no Tempo, Juros Simples e Compostos", protocol: "20m Fórmulas + 40m (12 questões de cálculo)", planned: 60, real: 60 },
+      { id: "s9", day: "Quarta-feira", slot: "Noite — 21h30 às 22h30", disc: "Atualidades Merc. Financeiro", focus: "Bancos na Era Digital, Arranjos de Pagamento e Marketplace", protocol: "20m Resumo + 40m (15 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s10", day: "Quinta-feira", slot: "Ônibus (Ida/Volta)", disc: "Conhecimentos Bancários", focus: "Áudio-Lei: LGPD (Lei 13.709/18) e Lei Anticorrupção", protocol: "Escuta ativa de princípios, sanções e prazos", planned: 30, real: 0 },
+      { id: "s11", day: "Quinta-feira", slot: "Noite — 20h30 às 21h30", disc: "Conhecimentos Bancários", focus: "Produtos Bancários (Crédito, Poupança, Seguros, Câmbio)", protocol: "20m Resumo + 40m (15 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s12", day: "Quinta-feira", slot: "Noite — 21h30 às 22h30", disc: "Conhecimentos de Informática", focus: "Pacote Office 365 (Excel — Fórmulas, Word e PowerPoint)", protocol: "20m Funções Excel + 40m (15 questões)", planned: 60, real: 0 },
+      { id: "s13", day: "Sexta-feira", slot: "Ônibus (Ida/Volta)", disc: "Língua Inglesa", focus: "Vocabulário Financeiro/Bancário e Falsos Cognatos", protocol: "Flashcards rápidos de leitura em inglês", planned: 30, real: 0 },
+      { id: "s14", day: "Sexta-feira", slot: "Noite — 20h30 às 21h30", disc: "Vendas e Negociação", focus: "Técnicas de Vendas, Marketing Digital, Res. CMN 4.949 e 4.860", protocol: "20m Resumo + 40m (20 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s15", day: "Sexta-feira", slot: "Noite — 21h30 às 22h30", disc: "Matemática / Língua Inglesa", focus: "Alternar semanas: Razão/Proporção/Porcentagem vs. Inglês", protocol: "20m Teoria + 40m (15 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s16", day: "Sábado", slot: "Manhã — 09h00 às 10h00", disc: "Matemática Básica", focus: "Lógica Proposicional, Conjuntos e Funções (1º/2º, Exp/Log)", protocol: "20m Teoria + 40m (12 questões Cesgranrio)", planned: 60, real: 60 },
+      { id: "s17", day: "Sábado", slot: "Manhã — 10h00 às 11h00", disc: "Matemática Financeira", focus: "Sistemas de Amortização (Sistema Price e Sistema SAC)", protocol: "20m Tabelas + 40m (12 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s18", day: "Sábado", slot: "Manhã — 11h00 às 12h00", disc: "Conhecimentos de Informática", focus: "Segurança da Informação, Redes, Navegadores e Nuvem/Teams", protocol: "20m Resumo + 40m (15 questões Cesgranrio)", planned: 60, real: 0 },
+      { id: "s19", day: "Domingo", slot: "Manhã — 09h00 às 10h00", disc: "Redação Dissertativa", focus: "Texto Dissertativo-Argumentativo (Temas Bancários/Atuais)", protocol: "1 Redação completa (30 linhas) quinzenal / Projeto", planned: 60, real: 0 },
+      { id: "s20", day: "Domingo", slot: "Manhã — 10h00 às 11h00", disc: "Simulado / Bateria Mista", focus: "Bateria Cronometrada (30 questões mistas da semana)", protocol: "Resolver sem consulta cronometrando tempo", planned: 60, real: 0 },
+      { id: "s21", day: "Domingo", slot: "Manhã — 11h00 às 12h00", disc: "Revisão & Caderno de Erros", focus: "Análise dos erros da semana + Atualização do Dashboard", protocol: "Refazer questões erradas e lançar na planilha", planned: 60, real: 0 }
+    ];
+const STORE_KEY = "bb_prep_pro_v4";
+
+    function buildDefaultState() {
+      const topicProgress = {};
+      INITIAL_TOPICS.forEach(t => {
+        topicProgress[t.id] = { realMin: t.realMin, rev7: t.rev7, rev30: t.rev30 };
+      });
+      const scheduleProgress = {};
+      INITIAL_SCHEDULE.forEach(s => { scheduleProgress[s.id] = s.real; });
+      const simulados = Array.from({ length: 12 }, (_, i) => ({
+        id: `sim-${i + 1}`,
+        name: `Simulado ${String(i + 1).padStart(2, "0")}`,
+        type: i % 2 === 0 ? "Mini-Simulado (30q)" : "Completo (70q)",
+        basic: 0,
+        spec: 0,
+        essay: 0
+      }));
+      return {
+        selectedTopicId: "port-1",
+        workspaceSubTab: "summary",
+        cardIndex: 0,
+        cardFlipped: false,
+        topicProgress,
+        answers: {}, // { [questionId]: { selected: number, isCorrect: boolean, topicId: string } }
+        scheduleProgress,
+        simulados
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...buildDefaultState(), ...parsed };
+        }
+      } catch (e) {}
+      return buildDefaultState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function isTopicDone(topicId) {
+      const p = appState.topicProgress[topicId];
+      return p && p.realMin >= 60;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tabName}`));
+      renderAll();
+    }
+
+    function openTopicInTree(topicId, subTab = "summary") {
+      appState.selectedTopicId = topicId;
+      appState.workspaceSubTab = subTab;
+      appState.cardIndex = 0;
+      appState.cardFlipped = false;
+      saveState();
+      switchTab("tree");
+    }
+
+    // DASHBOARD
+    function renderDashboard() {
+      const totalTopics = INITIAL_TOPICS.length;
+      const doneTopics = INITIAL_TOPICS.filter(t => isTopicDone(t.id)).length;
+      const startedTopics = INITIAL_TOPICS.filter(t => (appState.topicProgress[t.id]?.realMin || 0) > 0).length;
+      const totalMin = Object.values(appState.topicProgress).reduce((acc, cur) => acc + (Number(cur.realMin) || 0), 0);
+      const answeredArr = Object.values(appState.answers);
+      const correctCount = answeredArr.filter(a => a.isCorrect).length;
+      const accuracy = answeredArr.length ? Math.round((correctCount / answeredArr.length) * 100) : 0;
+      const pctEdital = Math.round((doneTopics / totalTopics) * 100);
+
+      document.getElementById("kpi-container").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Cobertura do Edital</div>
+          <div class="kpi-val">${doneTopics}/${totalTopics} <span style="font-size:1rem;">(${pctEdital}%)</span></div>
+          <div class="kpi-sub">${startedTopics} assuntos iniciados • Faltam ${totalTopics - doneTopics}</div>
+          <div class="progress-track"><div class="progress-fill ok" style="width:${pctEdital}%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tempo Total Estudado</div>
+          <div class="kpi-val">${(totalMin / 60).toFixed(1)}h</div>
+          <div class="kpi-sub">${totalMin} min acumulados de 3.360 min planejados</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, Math.round((totalMin/3360)*100))}%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Desempenho em Questões</div>
+          <div class="kpi-val">${accuracy}%</div>
+          <div class="kpi-sub">${correctCount} acertos de ${answeredArr.length} respondidas na plataforma</div>
+          <div class="progress-track"><div class="progress-fill ${accuracy >= 70 ? 'ok' : 'warn'}" style="width:${accuracy}%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cronograma Semanal</div>
+          <div class="kpi-val">${Object.values(appState.scheduleProgress).filter(v => v > 0).length}/21</div>
+          <div class="kpi-sub">Blocos realizados na semana (Ônibus + Noite)</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.round((Object.values(appState.scheduleProgress).filter(v => v > 0).length/21)*100)}%"></div></div>
+        </div>
+      `;
+
+      const tbody = document.getElementById("discipline-table-body");
+      tbody.innerHTML = DISCIPLINES.map(d => {
+        const topics = INITIAL_TOPICS.filter(t => t.disc === d.id);
+        const done = topics.filter(t => isTopicDone(t.id)).length;
+        const mins = topics.reduce((s, t) => s + (Number(appState.topicProgress[t.id]?.realMin) || 0), 0);
+        const qIds = topics.flatMap(t => t.questions.map(q => q.id));
+        const ans = qIds.map(id => appState.answers[id]).filter(Boolean);
+        const hits = ans.filter(a => a.isCorrect).length;
+        const pct = Math.round((done / topics.length) * 100);
+        const statusBadge = done === topics.length
+          ? `<span class="badge badge-ok">CONCLUÍDA</span>`
+          : mins > 0
+            ? `<span class="badge badge-warn">EM ANDAMENTO</span>`
+            : `<span class="badge badge-pending">NÃO INICIADA</span>`;
+
+        return `
+          <tr>
+            <td><strong>${d.name}</strong><br><small style="color:var(--muted);">Bloco ${d.block}</small></td>
+            <td><strong>${d.weight.toFixed(1)}%</strong></td>
+            <td>${done} de ${topics.length}</td>
+            <td style="min-width:140px;">
+              <small>${pct}%</small>
+              <div class="progress-track"><div class="progress-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div>
+            </td>
+            <td>${mins} min <small style="color:var(--muted);">/ ${topics.length * 60}m</small></td>
+            <td>${hits}/${ans.length} ${ans.length ? `(${Math.round((hits/ans.length)*100)}%)` : ""}</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // RAIZ DE ASSUNTOS
+    function renderTree() {
+      const query = (document.getElementById("tree-search").value || "").trim().toLowerCase();
+      const selectedTopic = INITIAL_TOPICS.find(t => t.id === appState.selectedTopicId) || INITIAL_TOPICS[0];
+      const container = document.getElementById("tree-container");
+
+      container.innerHTML = DISCIPLINES.map(d => {
+        const topics = INITIAL_TOPICS.filter(t => t.disc === d.id && (!query || t.title.toLowerCase().includes(query) || d.name.toLowerCase().includes(query)));
+        if (!topics.length) return "";
+        const isOpen = query.length > 0 || topics.some(t => t.id === selectedTopic.id);
+        const doneCount = INITIAL_TOPICS.filter(t => t.disc === d.id && isTopicDone(t.id)).length;
+        const totalCount = INITIAL_TOPICS.filter(t => t.disc === d.id).length;
+
+        return `
+          <div class="tree-group ${isOpen ? "open" : ""}">
+            <div class="tree-header" onclick="this.parentElement.classList.toggle('open')">
+              <span>📂 ${d.name}</span>
+              <span class="badge badge-blue">${doneCount}/${totalCount}</span>
+            </div>
+            <div class="tree-items">
+              ${topics.map(t => {
+                const done = isTopicDone(t.id);
+                return `
+                  <div class="tree-item ${t.id === selectedTopic.id ? "active" : ""}" onclick="openTopicInTree('${t.id}', '${appState.workspaceSubTab}')">
+                    <span>${done ? "✅" : "📄"} ${t.title}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderWorkspace(selectedTopic);
+    }
+
+    function renderWorkspace(topic) {
+      const disc = DISCIPLINES.find(d => d.id === topic.disc);
+      const prog = appState.topicProgress[topic.id] || { realMin: 0, rev7: false, rev30: false };
+      const ws = document.getElementById("topic-workspace");
+
+      let bodyHtml = "";
+      if (appState.workspaceSubTab === "summary") {
+        bodyHtml = `
+          <div style="background:var(--surface-2); padding:16px; border-radius:10px; border-left:4px solid var(--bb-blue);">
+            <h3 style="margin-top:0; font-size:1rem;">📌 Resumo Direcionado CESGRANRIO</h3>
+            <p style="margin-bottom:0;">${topic.summary}</p>
+          </div>
+          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:var(--surface-2); padding:14px; border-radius:10px;">
+            <div>
+              <label style="font-size:0.78rem; font-weight:700; display:block;">Tempo estudado (min):</label>
+              <input type="number" min="0" value="${prog.realMin}" style="width:110px;" onchange="updateTopicMin('${topic.id}', this.value)" />
+            </div>
+            <button class="btn btn-ok" type="button" onclick="updateTopicMin('${topic.id}', Math.max(60, Number(${prog.realMin}) + 30))">✅ Marcar Assunto Concluído (≥60m)</button>
+            <label style="font-size:0.85rem; cursor:pointer;">
+              <input type="checkbox" ${prog.rev7 ? "checked" : ""} onchange="toggleRev('${topic.id}', 'rev7', this.checked)" /> Revisão 7 dias
+            </label>
+            <label style="font-size:0.85rem; cursor:pointer;">
+              <input type="checkbox" ${prog.rev30 ? "checked" : ""} onchange="toggleRev('${topic.id}', 'rev30', this.checked)" /> Revisão 30 dias
+            </label>
+          </div>
+        `;
+      } else if (appState.workspaceSubTab === "cards") {
+        const cards = topic.cards || [];
+        const card = cards[appState.cardIndex % cards.length];
+        bodyHtml = `
+          <p style="color:var(--muted); font-size:0.86rem; margin-top:0;">Clique no cartão abaixo para virar e testar sua memória ativa sobre <strong>${topic.title}</strong>:</p>
+          <div class="flashcard" onclick="appState.cardFlipped = !appState.cardFlipped; renderWorkspace(INITIAL_TOPICS.find(t=>t.id==='${topic.id}'))">
+            <span class="badge badge-blue" style="margin-bottom:10px;">${appState.cardFlipped ? "RESPOSTA / CONCEITO-CHAVE" : "PERGUNTA DO FLASHCARD"}</span>
+            <div style="font-size:1.1rem; font-weight:700; max-width:620px;">${appState.cardFlipped ? card.a : card.q}</div>
+            <small style="margin-top:14px; color:var(--muted);">Clique para ${appState.cardFlipped ? "ver a pergunta" : "revelar a resposta"}</small>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.85rem; color:var(--muted);">Cartão ${(appState.cardIndex % cards.length) + 1} de ${cards.length}</span>
+            <button class="btn btn-primary" type="button" onclick="appState.cardIndex++; appState.cardFlipped=false; renderWorkspace(INITIAL_TOPICS.find(t=>t.id==='${topic.id}'))">Próximo Flashcard →</button>
+          </div>
+        `;
+      } else {
+        bodyHtml = topic.questions.map((q, qIdx) => {
+          const saved = appState.answers[q.id];
+          return `
+            <div style="margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+              <p style="font-weight:700; margin-top:0;">Questão ${qIdx + 1} (Padrão CESGRANRIO): ${q.stem}</p>
+              ${q.opts.map((opt, idx) => {
+                let cls = "option-btn";
+                if (saved) {
+                  if (idx === q.ans) cls += " correct";
+                  else if (idx === saved.selected && !saved.isCorrect) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" ${saved ? "disabled" : ""} onclick="answerQuestion('${topic.id}', '${q.id}', ${idx}, ${q.ans})">${opt}</button>`;
+              }).join("")}
+              ${saved ? `
+                <div style="margin-top:10px; padding:12px; border-radius:8px; background:var(--surface-2); border-left:4px solid ${saved.isCorrect ? 'var(--ok)' : 'var(--err)'};">
+                  <strong>${saved.isCorrect ? "✅ Acertou!" : "❌ Errou — adicionada ao Caderno de Erros"}</strong>
+                  <p style="margin:4px 0 0; font-size:0.88rem;">${q.exp}</p>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      ws.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <span class="badge badge-blue">${disc.name} • Peso ${disc.weight}%</span>
+            <h2 style="margin:6px 0 0; font-size:1.15rem;">${topic.title}</h2>
+          </div>
+          ${isTopicDone(topic.id) ? '<span class="badge badge-ok">CONCLUÍDO</span>' : '<span class="badge badge-warn">PENDENTE / EM ESTUDO</span>'}
+        </div>
+        <div class="sub-tabs">
+          <button class="sub-btn ${appState.workspaceSubTab === 'summary' ? 'active' : ''}" onclick="appState.workspaceSubTab='summary'; renderWorkspace(INITIAL_TOPICS.find(t=>t.id==='${topic.id}'))">📖 Resumo & Controle</button>
+          <button class="sub-btn ${appState.workspaceSubTab === 'cards' ? 'active' : ''}" onclick="appState.workspaceSubTab='cards'; renderWorkspace(INITIAL_TOPICS.find(t=>t.id==='${topic.id}'))">🗂 Flashcards (${topic.cards.length})</button>
+          <button class="sub-btn ${appState.workspaceSubTab === 'questions' ? 'active' : ''}" onclick="appState.workspaceSubTab='questions'; renderWorkspace(INITIAL_TOPICS.find(t=>t.id==='${topic.id}'))">✍️ Questões da Raiz (${topic.questions.length})</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function updateTopicMin(topicId, val) {
+      appState.topicProgress[topicId].realMin = Math.max(0, Number(val) || 0);
+      saveState();
+      renderAll();
+    }
+
+    function toggleRev(topicId, key, checked) {
+      appState.topicProgress[topicId][key] = checked;
+      saveState();
+      renderAll();
+    }
+
+    function answerQuestion(topicId, qId, selectedIdx, correctIdx) {
+      appState.answers[qId] = {
+        selected: selectedIdx,
+        isCorrect: selectedIdx === correctIdx,
+        topicId
+      };
+      saveState();
+      renderAll();
+    }
+
+    // O QUE FALTA ESTUDAR
+    function renderMissingView() {
+      const selDisc = document.getElementById("missing-filter-disc");
+      if (selDisc.options.length === 1) {
+        DISCIPLINES.forEach(d => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = d.name;
+          selDisc.appendChild(opt);
+        });
+      }
+      const statusFilter = document.getElementById("missing-filter-status").value;
+      const discFilter = selDisc.value;
+
+      const filtered = INITIAL_TOPICS.filter(t => {
+        const done = isTopicDone(t.id);
+        const matchStatus = statusFilter === "ALL" || (statusFilter === "PENDING" && !done) || (statusFilter === "DONE" && done);
+        const matchDisc = discFilter === "ALL" || t.disc === discFilter;
+        return matchStatus && matchDisc;
+      });
+
+      document.getElementById("missing-list").innerHTML = filtered.length === 0
+        ? `<p style="color:var(--ok); font-weight:700;">Nenhum assunto encontrado neste filtro!</p>`
+        : `<table>
+            <thead>
+              <tr>
+                <th>Disciplina</th>
+                <th>Assunto do Edital</th>
+                <th>Tempo Real / Meta</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(t => {
+                const disc = DISCIPLINES.find(d => d.id === t.disc);
+                const mins = appState.topicProgress[t.id]?.realMin || 0;
+                const done = isTopicDone(t.id);
+                return `
+                  <tr>
+                    <td><strong>${disc.name}</strong></td>
+                    <td>${t.title}</td>
+                    <td>${mins} / ${t.plannedMin} min</td>
+                    <td>${done ? '<span class="badge badge-ok">Concluído</span>' : mins > 0 ? '<span class="badge badge-warn">Em andamento</span>' : '<span class="badge badge-pending">Falta estudar</span>'}</td>
+                    <td><button class="btn btn-primary" onclick="openTopicInTree('${t.id}', 'summary')">Estudar agora →</button></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>`;
+    }
+
+    // CRONOGRAMA SEMANAL
+    function renderSchedule() {
+      let doneBlocks = 0;
+      document.getElementById("schedule-table-body").innerHTML = INITIAL_SCHEDULE.map(s => {
+        const real = Number(appState.scheduleProgress[s.id]) || 0;
+        if (real > 0) doneBlocks++;
+        const status = real === 0
+          ? `<span class="badge badge-pending">Pendente</span>`
+          : real > s.planned
+            ? `<span class="badge badge-warn">Concluído (+${real - s.planned}m)</span>`
+            : `<span class="badge badge-ok">Concluído</span>`;
+        return `
+          <tr>
+            <td><strong>${s.day}</strong></td>
+            <td>${s.slot}</td>
+            <td><span class="badge badge-blue">${s.disc}</span></td>
+            <td>${s.focus}</td>
+            <td style="font-size:0.82rem; color:var(--muted);">${s.protocol}</td>
+            <td>${s.planned}m</td>
+            <td><input type="number" min="0" value="${real}" style="width:74px;" onchange="updateSchedule('${s.id}', this.value)" /></td>
+            <td>${status}</td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("schedule-summary-badge").textContent = `${doneBlocks}/21 blocos concluídos`;
+    }
+
+    function updateSchedule(id, val) {
+      appState.scheduleProgress[id] = Math.max(0, Number(val) || 0);
+      saveState();
+      renderAll();
+    }
+
+    // CADERNO DE ERROS
+    function renderErrors() {
+      const wrongEntries = Object.entries(appState.answers).filter(([, a]) => !a.isCorrect);
+      const container = document.getElementById("errors-container");
+      if (!wrongEntries.length) {
+        container.innerHTML = `<p style="color:var(--ok); font-weight:700;">Nenhuma questão pendente no Caderno de Erros no momento! Continue resolvendo questões na Raiz de Assuntos.</p>`;
+        return;
+      }
+      container.innerHTML = wrongEntries.map(([qId, ans]) => {
+        const topic = INITIAL_TOPICS.find(t => t.id === ans.topicId);
+        const question = topic.questions.find(q => q.id === qId);
+        return `
+          <div style="padding:14px; border:1px solid var(--border); border-radius:10px; margin-bottom:12px; background:var(--surface-2);">
+            <span class="badge badge-warn">${topic.title}</span>
+            <p style="font-weight:700; margin:8px 0;">${question.stem}</p>
+            <p style="margin:0 0 10px; font-size:0.88rem; color:var(--muted);"><strong>Comentário:</strong> ${question.exp}</p>
+            <button class="btn btn-primary" onclick="delete appState.answers['${qId}']; saveState(); openTopicInTree('${topic.id}', 'questions')">Refazer questão agora →</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // SIMULADOS E REDAÇÃO
+    function renderSimulados() {
+      document.getElementById("simulados-table-body").innerHTML = appState.simulados.map((sim, idx) => {
+        const total = (Number(sim.basic) || 0) + (Number(sim.spec) || 0);
+        const approved = sim.basic >= 16.25 && sim.spec >= 33.75 && total >= 50 && sim.essay >= 70;
+        const badge = total === 0 && sim.essay === 0
+          ? `<span class="badge badge-pending">Pendente</span>`
+          : approved
+            ? `<span class="badge badge-ok">APROVADO NO CORTE</span>`
+            : `<span class="badge badge-warn">ABAIXO DO MÍNIMO</span>`;
+        return `
+          <tr>
+            <td><strong>${sim.name}</strong></td>
+            <td>${sim.type}</td>
+            <td><input type="number" step="0.5" min="0" max="32.5" value="${sim.basic}" style="width:80px;" onchange="updateSim(${idx}, 'basic', this.value)" /></td>
+            <td><input type="number" step="0.5" min="0" max="67.5" value="${sim.spec}" style="width:80px;" onchange="updateSim(${idx}, 'spec', this.value)" /></td>
+            <td><strong>${total.toFixed(1)}</strong> / 100</td>
+            <td><input type="number" step="1" min="0" max="100" value="${sim.essay}" style="width:80px;" onchange="updateSim(${idx}, 'essay', this.value)" /></td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateSim(idx, field, val) {
+      appState.simulados[idx][field] = Math.max(0, Number(val) || 0);
+      saveState();
+      renderSimulados();
+    }
+
+    // CRONÔMETRO POMODORO / SESSÃO
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+    document.getElementById("timer-toggle").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("timer-toggle").textContent = "Iniciar";
+      } else {
+        document.getElementById("timer-toggle").textContent = "Pausar";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById("timer-toggle").textContent = "Iniciar";
+            alert("Bloco de estudo concluído! Registre os minutos no assunto atual.");
+          }
+        }, 1000);
+      }
+    });
+    document.getElementById("timer-reset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 25 * 60;
+      document.getElementById("timer-toggle").textContent = "Iniciar";
+      updateTimerDisplay();
+    });
+
+    // TEMA & BACKUP
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup_estudos_bb.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllData() {
+      if (confirm("Restaurar os valores originais da sua planilha Cronograma_Estudos_Banco_do_Brasil_BB-v4?")) {
+        localStorage.removeItem(STORE_KEY);
+        appState = buildDefaultState();
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderTree();
+      renderMissingView();
+      renderSchedule();
+      renderErrors();
+      renderSimulados();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
+    </style>
